@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Business Context Graph</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Business Context Graph</h1>
+        <p>Explore the SAP O2C graph and query it in natural language.</p>
+      </div>
+      <div class="status" id="runtime-status">Loading runtime...</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel graph-panel">
+        <div class="toolbar">
+          <input id="search-input" type="text" placeholder="Search node, customer, billing doc..." />
+          <select id="node-type-filter">
+            <option value="">All node types</option>
+            <option value="customer">Customer</option>
+            <option value="product">Product</option>
+            <option value="sales_order">Sales order</option>
+            <option value="delivery">Delivery</option>
+            <option value="billing_doc">Billing doc</option>
+            <option value="journal_entry">Journal entry</option>
+            <option value="payment">Payment</option>
+          </select>
+          <button id="search-btn">Search</button>
+          <button id="reset-btn">Reset</button>
+          <button id="expand-btn">Expand selected</button>
+        </div>
+        <div id="graph"></div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel detail-panel">
+          <h2>Node Metadata</h2>
+          <div id="selection-hint">Click a node to inspect its metadata.</div>
+          <pre id="node-detail"></pre>
+        </section>
+
+        <section class="panel chat-panel">
+          <h2>Ask the Dataset</h2>
+          <div id="chat-messages" class="chat-messages"></div>
+          <div class="chat-input-row">
+            <textarea
+              id="chat-input"
+              rows="4"
+              placeholder="Example: Which products are associated with the highest number of billing documents?"
+            ></textarea>
+            <button id="ask-btn">Ask</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
