@@ -12,6 +12,7 @@ import networkx as nx
 from fastapi import FastAPI
 
 from app.core.config import settings
+from app.services.data_bootstrap import resolve_data_dir
 from app.services.data_runtime import DataRuntime, build_data_runtime
 
 _runtime: DataRuntime | None = None
@@ -20,8 +21,9 @@ _runtime: DataRuntime | None = None
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     global _runtime
-    print(f"[startup] Building O2C graph from {settings.O2C_DATA_DIR} ...")
-    _runtime = build_data_runtime(settings.O2C_DATA_DIR)
+    data_dir = resolve_data_dir(settings.O2C_DATA_DIR, settings.O2C_DATA_URL)
+    print(f"[startup] Building O2C graph from {data_dir} ...")
+    _runtime = build_data_runtime(data_dir)
     print(
         f"[startup] Graph ready: {_runtime.graph.number_of_nodes()} nodes, "
         f"{_runtime.graph.number_of_edges()} edges"

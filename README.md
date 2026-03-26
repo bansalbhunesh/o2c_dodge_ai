@@ -149,6 +149,7 @@ Gemini is optional. Without an API key the app still works using deterministic r
 PROJECT_NAME=Business Graph API
 VERSION=0.1.0
 O2C_DATA_DIR=data/sap-o2c-data
+O2C_DATA_URL=
 INVOICE_CACHE_TTL_SECONDS=60
 GEMINI_API_KEY=
 GEMINI_MODEL=gemini-1.5-flash
@@ -186,8 +187,25 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 Deployment requirements:
 
 - set `O2C_DATA_DIR` to the mounted dataset location
+- or set `O2C_DATA_URL` to a direct downloadable ZIP URL containing `sap-o2c-data/`
 - optionally set `GEMINI_API_KEY` for LLM-backed planning/summarization
 - ensure the dataset directory is present at runtime
+
+### Vercel
+
+The repo includes:
+
+- [`api/index.py`](api/index.py) as the Vercel Python entrypoint
+- [`vercel.json`](vercel.json) routing all requests through FastAPI
+
+Recommended Vercel env vars:
+
+- `O2C_DATA_URL`: required unless you vendor the dataset another way
+- `GEMINI_API_KEY`: optional
+- `GEMINI_MODEL`: optional, defaults to `gemini-1.5-flash`
+- `QUERY_RESULT_LIMIT`: optional
+
+If you use the provided Google Drive dataset link, use a direct-download form, not the `/view` page. The app also supports Google Drive file links and converts them internally when possible.
 
 ## Main API Surface
 
